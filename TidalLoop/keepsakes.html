@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04102a">
+<title>三件记忆 · 潮汐回环</title>
+<link rel="icon" type="image/svg+xml" href="orbit.svg?v=harbour45">
+<link rel="stylesheet" href="keepsakes.css?v=harbour45">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="loop" viewBox="0 0 48 48"><g transform="translate(24 24) rotate(-30)"><circle r="17"/><ellipse rx="23" ry="7"/><path d="M0-21V21"/><circle cx="14" cy="-6" r="2.5" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 4Q5 2 7 3L21 11Q23 12 21 13L7 21Q5 22 5 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8.6 8.6 0 1 1 .8 8M4 3v6h6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6M7 10h6"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+ </defs>
+</svg>
+<div class="water"></div>
+<div id="sky" aria-hidden="true"></div>
+<main>
+ <header>
+  <a class="brand" href="index.html" aria-label="返回潮汐回环首页"><svg><use href="#loop"/></svg>潮汐回环<span>TIDAL LOOP</span></a>
+  <a id="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12l7 7"/></svg>返回影片</a>
+ </header>
+ <section class="caption" aria-live="polite">
+  <div class="serial"><span id="ordinal">01</span><i></i><span id="memory">memory[0]</span></div>
+  <h1><span id="name" lang="en">Eggplant</span><b>.</b></h1>
+  <div class="summary"><strong id="subject">茄子</strong><span id="facet"></span></div>
+  <p id="note"></p>
+  <a id="watch" href="index.html#t=75.71"><svg><use href="#go"/></svg><span>观看这一幕</span><time id="code">01:15.71</time></a>
+ </section>
+ <div class="theatre" id="stage">
+  <div id="dial" aria-hidden="true">
+   <svg viewBox="-320 -320 640 640">
+    <defs>
+     <path id="meridian" d="M0 -281a281 281 0 1 1 0 562a281 281 0 1 1 0 -562"/>
+     <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="-240" y1="240" x2="240" y2="-240">
+      <stop stop-color="#93efff" stop-opacity=".7"/><stop offset=".32" stop-color="#366fdb" stop-opacity=".18"/>
+      <stop offset=".76" stop-color="#9fffff" stop-opacity=".62"/><stop offset="1" stop-color="#008cff" stop-opacity=".28"/>
+     </linearGradient>
+    </defs>
+    <circle r="239" stroke="#317dc1" opacity=".41" stroke-dasharray="1 8"/>
+    <circle r="262" stroke="url(#turn)" stroke-width=".85"/>
+    <path id="marks" stroke="#5592cd" opacity=".4"/>
+    <path d="M0-305v22M-305 0h22M0 305v-22M305 0h-22" stroke="#9eefff" opacity=".5"/>
+    <g id="ring">
+     <text><textPath id="orbitText" href="#meridian"></textPath></text>
+     <path d="M0-256v-17" stroke="#d4fdff"/>
+     <circle cy="-262" r="3.05" fill="#77f8ff" class="bead"/>
+     <circle cy="262" r="2.8" stroke="#77f8ff"/>
+    </g>
+   </svg>
+  </div>
+  <img alt="" id="still" hidden>
+  <canvas id="figure" tabindex="0" aria-label="三维模型。拖动或用方向键转动，滚轮或加减键缩放，按 R 复位，空格暂停。" aria-describedby="guide"></canvas>
+  <span id="status" role="status"></span>
+ </div>
+ <nav aria-label="选择记忆">
+  <a href="#eggplant" aria-current="true"><svg viewBox="0 0 42 42"><g transform="rotate(40 21 21)"><path d="M17 12Q21 6 25 12C25 22 32 22 31 30A10.2 10.2 0 0 1 11 30C10 22 17 22 17 12ZM21 10Q20 5 24 3M14 14L21 11L22 16L24 12L28 14"/><path d="M14 30Q14 27 16.5 25" opacity=".62"/></g></svg><span>茄子</span></a>
+  <a href="#tomato"><svg viewBox="0 0 42 42"><path d="M20 12C-1 7 2 37 18 35Q20 34 23 35C39 37 43 8 23 12M21 13Q18 9 23 5M21 13Q13 8 11 14L18 13L14 18L21 14L25 19L24 14L32 15Q28 9 21 13"/><path d="M10 23Q11 21 12 20" opacity=".62"/></svg><span>番茄</span></a>
+  <a href="#tabby"><svg viewBox="0 0 42 42"><path d="M7 21Q7 13 7 6Q10 6 15 12Q21 10 27 12Q32 6 35 6Q35 14 35 21C40 41 2 41 7 21ZM12 23q2-4 5 0M25 23q2-4 5 0M17 28q2 2 4-1q2 3 4 1M2 25l9 1m20 0 9-1M2 32l9-3m20 0 9 3M18 12v3m6-3v3"/></svg><span>虎斑猫</span></a>
+ </nav>
+ <section id="workbench" aria-label="模型控制">
+  <div class="tools">
+   <button id="run" type="button" aria-label="暂停运动" title="暂停运动"><svg><use href="#stop"/></svg></button>
+   <button id="further" type="button" aria-label="缩小" title="缩小"><svg><use href="#out"/></svg></button>
+   <button id="closer" type="button" aria-label="放大" title="放大"><svg><use href="#in"/></svg></button>
+   <button id="origin" type="button" aria-label="恢复原位" title="恢复原位"><svg><use href="#reset"/></svg></button>
+   <label for="scatter">实体</label>
+   <input id="scatter" aria-label="从实体散为粒子" type="range" min="0" max="1000" value="0" step="1">
+   <label for="scatter">粒子</label>
+  </div>
+  <div id="guide"><span>拖动旋转</span><i></i><span id="scaleHint">滚轮缩放</span><i></i><output id="angle">0°</output></div>
+ </section>
+</main>
+<script defer src="current.js?v=harbour45"></script>
+<script defer src="optical.js?v=harbour45"></script>
+<script defer src="keepsakes.js?v=harbour45"></script>
+</body>
+</html>

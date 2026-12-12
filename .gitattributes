@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jpg binary
+*.png binary
+*.webp binary
+*.blend binary
+*.mp4 binary
+*.svg text
+TidalLoop/three.min.js linguist-vendored
+TidalLoop/instrument.js linguist-generated
+TidalLoop/memory-*.js linguist-generated
+TidalLoop/motion.js linguist-generated
+TidalLoop/stamps.js linguist-generated
+TidalLoop/optical.js linguist-generated
+TidalLoop/*.svg linguist-generated

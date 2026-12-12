@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040f2c">
+<title>潮汐回环 · Mili — world.execute(me);</title>
+<link rel="stylesheet" href="tide.css?v=harbour45">
+<link rel="icon" href="orbit.svg?v=harbour45" type="image/svg+xml">
+</head>
+<body class="opening">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></symbol>
+<symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V4H9 M15 4H21V9 M3 15V20H9 M15 20H21V15"/></symbol>
+<symbol id="chap" viewBox="0 0 24 24"><path d="M3 6H21M3 12H15M3 18H19"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="instrument" viewBox="0 0 24 24"><g transform="translate(12 12) rotate(-33)"><circle r="7.4"/><ellipse rx="12" ry="3.6"/><path d="M0 -10V10"/></g></symbol>
+</defs></svg>
+<main id="screen">
+ <canvas id="fringe" aria-hidden="true"></canvas>
+ <div id="cinema">
+   <video id="seek" muted playsinline preload="none" disablepictureinpicture></video>
+   <video id="movie" aria-label="潮汐回环 · world.execute(me); 动画" playsinline preload="none" disablepictureinpicture></video>
+   <canvas id="draft" width="480" height="270" aria-hidden="true"></canvas>
+   <canvas id="live" aria-hidden="true"></canvas>
+ </div>
+ <div id="titleArt" aria-hidden="true">
+   <canvas id="weave"></canvas><div id="grain"></div>
+ </div>
+
+ <header class="chrome">
+   <button id="home" aria-label="返回片头"><svg class="logo" viewBox="0 0 54 54"><g transform="translate(27 27)"><circle r="19"/><ellipse rx="26" ry="8" transform="rotate(-35)"/><path d="M0 -25V25M-8 0H8"/><path d="M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12" fill="currentColor"/><circle r="2.6" cx="16" cy="-11" fill="#24f9ff"/></g></svg><span>潮汐回环</span><small>TIDAL LOOP</small></button>
+   <nav>
+    <button id="look" aria-label="探索三维潮汐仪" title="探索三维潮汐仪"><svg><use href="#instrument"/></svg><span>潮汐仪</span></button>
+    <button id="chapters" aria-label="章节目录"><svg><use href="#chap"/></svg><span>章节</span></button>
+    <i></i>
+    <button id="mix" title="切换声音" aria-label="切换声音" aria-pressed="true"><b></b><b></b><b></b><b></b><b></b></button>
+    <button id="fs" title="全屏" aria-label="切换全屏"><svg><use href="#fullscreen"/></svg></button>
+   </nav>
+ </header>
+ <section id="front">
+   <div class="by"><svg><use href="#star"/></svg><em>Mili</em><b></b><span>ASCII   /   INTERACTIVE MUSIC FILM</span></div>
+   <h1><span>world.</span><br><i>execute<span>(me);</span></i></h1>
+   <p id="openingLine">如果我放你走，你会再次唤醒我吗？</p>
+   <div id="actions">
+    <button class="accent" id="go"><svg><use href="#play"/></svg>播放全片<span>03:32</span></button>
+    <button id="explore"><svg viewBox="0 0 24 24"><path d="M12 2v19M5 14l7 7 7-7"/></svg>滚动探索</button>
+   </div><div id="marks" aria-live="polite"></div>
+ </section>
+
+ <section id="ending">
+   <div class="by"><svg><use href="#star"/></svg><span id="cycle">END OF LOOP</span></div>
+   <h2 id="farewell">这一次，让她休息吗？</h2>
+   <div><button id="rest" class="accent">让她休息</button><button id="again" class="glass">再次唤醒</button></div>
+ </section>
+ <div id="scope" hidden>
+   <div><label for="instrumentPosition">移动取样</label><output id="scopeValue" for="instrumentPosition"></output></div>
+   <input type="range" id="instrumentPosition" min="0" max="1000" value="500" step="1">
+ </div>
+ <div id="recollection" aria-hidden="true" hidden><canvas id="recalled" width="384" height="216"></canvas><div><time></time><span></span></div><code></code></div>
+ <button id="retrace" hidden title="返回桥上的这一帧（B）"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10c4 0 6 2 6 5v3"/></svg><span>回到桥上</span><time></time></button>
+ <div id="toast" role="status"></div>
+ <footer class="chrome">
+  <div id="row">
+    <button id="run" aria-label="播放或暂停" title="空格键播放或暂停，逗号和句号逐帧浏览"><svg><use href="#play"/></svg></button>
+    <button id="section" title="查看章节"><span>01</span> <b></b> 接通电源</button>
+    <span id="mode">滚动探索</span>
+    <button id="capt" aria-label="显示英文歌词和对白" title="切换英文歌词和对白（C）" aria-pressed="true">CC</button>
+    <span id="timer"><time>00:00</time> <i>/</i> 03:32</span>
+  </div>
+  <div id="rail">
+    <div id="ruler"></div>
+    <div id="trace"></div>
+    <div id="ticks"></div>
+    <input id="scrub" type="range" min="0" max="212.31" step=".01" value="0" aria-label="影片时间轴">
+    <div id="hint" aria-hidden="true"><canvas id="preview" width="384" height="216"></canvas><span></span></div>
+  </div>
+ </footer>
+</main>
+<div id="distance" aria-hidden="true"></div>
+<dialog id="contents" aria-label="影片章节">
+ <div class="bar"><h2>章节 <small>CHAPTERS</small></h2>
+ <div id="studies" aria-label="探索画面中的数学关系和三维模型" role="group">
+  <button data-instant="34.83"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M12 12l6-5"/></svg>圆上坐标</button>
+  <button data-instant="38.7"><svg viewBox="0 0 24 24"><path d="M2 12Q7-3 12 12T22 12M6 20 18 4"/></svg>曲面切线</button>
+  <button id="openKeepsakes" title="旋转和放大茄子、番茄与虎斑猫"><svg viewBox="0 0 24 24"><path d="M12 2 21 7V17L12 22 3 17V7ZM3 7l9 5 9-5M12 12v10M7 5l9 5"/><path d="M7 19v-4l-4-2" opacity=".6"/></svg>旋转模型</button>
+  <button data-instant="116.68"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><circle r="6" cx="12" cy="12"/><ellipse rx="11" ry="3" cx="12" cy="12"/></g></svg>追踪光线</button>
+  <button data-instant="159.08"><svg viewBox="0 0 24 24"><path d="M2 19C3 4 7 4 9 19M9 19C10 4 14 4 16 19M16 19C17 4 21 4 22 19M1 16h22"/></svg>记忆之桥</button>
+  <button data-instant="186.42"><svg viewBox="0 0 24 24"><path d="M12 20 C-8 6 6 1 12 7 C18 1 32 6 12 20 Z M15.5 5 V17"/></svg>心形截线</button>
+ </div>
+<button class="close" aria-label="关闭章节"><svg><use href="#x"/></svg></button></div>
+ <div id="grid"></div>
+</dialog>
+<dialog id="observatory" aria-label="三维潮汐仪">
+ <canvas id="object" aria-label="可拖动旋转的三维潮汐仪" tabindex="0"></canvas>
+ <div class="bar"><h2>潮汐仪 <small>THE ORRERY</small></h2><button class="close" aria-label="关闭潮汐仪"><svg><use href="#x"/></svg></button></div>
+ <div id="bearing" aria-live="polite"><small id="degree"></small><b id="landmark"></b><small id="passageTitle"></small><div id="dialCard"><img id="dialStill" alt=""><time id="dialTime"></time></div></div>
+ <div id="meridians" role="group" aria-label="十二章方位"><i id="needle"></i></div>
+ <div id="legend"><p id="modelHint">旋转选章 · 滚轮或双指缩放</p><button class="glass" id="unfold">拆开机关</button><button class="glass" id="reset">复位</button><button class="accent" id="enter"><svg><use href="#play"/></svg>播放本章</button></div>
+</dialog>
+<script defer src="current.js?v=harbour45"></script><script defer src="cover.js?v=harbour45"></script><script defer src="atlas.js?v=harbour45"></script><script defer src="weave.js?v=harbour45"></script><script defer src="player.js?v=harbour45"></script>
+</body></html>
