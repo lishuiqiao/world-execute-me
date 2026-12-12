@@ -3,6 +3,9 @@
  'use strict';
  const $=id=>document.getElementById(id), body=document.body;
  const master=$('movie'),proxy=$('seek'),rail=$('rail'),slider=$('scrub'),draft=$('draft'),thumb=$('preview');
+ // Pages ships a single, captioned print. The WebP atlas handles scrubbing.
+ const webFilm=window.tidalWebFilm===true;
+ if(webFilm)$('capt').style.display='none';
  const contents=$('contents'),viewer=$('observatory'), strips=window.strips;
  const ink=$('live'),paint=ink.getContext('2d');
  ink.width=1920;ink.height=1080;
@@ -266,7 +269,7 @@
    strips.cancel(draft);clearTimeout(backstop);clearTimeout(settle);show('master');
  }
  function roll(){
-   if(playing||screen!=='movie'||arrived(master,t))return;
+   if(webFilm||playing||screen!=='movie'||arrived(master,t))return;
    assign(proxy);setTime(proxy,t);
    if(arrived(proxy,t))show('proxy');
  }
@@ -760,6 +763,7 @@
  proxy.addEventListener('loadeddata',()=>{if(!playing&&screen==='movie'&&arrived(proxy,t)&&!arrived(master,t))show('proxy')});
 
  function changePrint(){
+   if(webFilm)return;
    const was=playing,back=screen;
    if(was&&master.readyState>=2&&!master.seeking)t=clamp(master.currentTime);
    stop();strips.release();withWords=!withWords;edgeFrame='';primed=false;
@@ -948,7 +952,7 @@
  addEventListener('hashchange',cue);
  addEventListener('pointerout',e=>{if(!e.relatedTarget){focus=0;if(!playing)queueDraw()}});
  const backSettings=new URLSearchParams(location.search);
- if(backSettings.get('cc')==='0'){
+ if(!webFilm&&backSettings.get('cc')==='0'){
    withWords=false;$('capt').setAttribute('aria-pressed','false');
  }
  if(backSettings.get('mute')==='1'){

@@ -32,6 +32,7 @@
 *.gif
 
 # Working directories
+/_site/
 cache/
 tmp*/
 __pycache__/

@@ -2,7 +2,7 @@
 
 **一部可以用滚轮倒放的互动音乐短片 · An interactive music film you can rewind by scrolling**
 
-[查看工程 · Explore the project](TidalLoop/)　·　[重建与署名 · Build and credits](TidalLoop/BUILD.md)
+[在线体验 · Open Tidal Loop](https://lishuiqiao.github.io/world-execute-me/)　·　[查看工程 · Explore the project](TidalLoop/)　·　[重建与署名 · Build and credits](TidalLoop/BUILD.md)
 
 ![源码版首页，发光的鲸游过星轨 · A glowing whale on the project viewer’s opening screen](docs/images/cover.jpg)
 
@@ -22,8 +22,8 @@ Inspired by Mili’s [`world.execute(me);`](https://www.youtube.com/watch?v=ESx_
 
 ## 互动截图 · Interactions
 
-以下截图来自本地完整版。仓库只包含工程文件和静态图像。<br>
-These screenshots show the full local build. The repository contains project files and still images only.
+在[网页版](https://lishuiqiao.github.io/world-execute-me/)点击「播放全片」开启声音，或滚动探索。完整版在线时，也可以直接跳到[失联](https://lishuiqiao.github.io/world-execute-me/#t=116)或[记忆之桥](https://lishuiqiao.github.io/world-execute-me/#t=156.46)。以下截图来自本地完整版。<br>
+When the film is online, select **播放全片** on the [website](https://lishuiqiao.github.io/world-execute-me/) to play with sound, scroll to explore, or jump to [No reply](https://lishuiqiao.github.io/world-execute-me/#t=116) or [The crossing](https://lishuiqiao.github.io/world-execute-me/#t=156.46). These screenshots show the full local build.
 
 | 滚动探索 · Scrub the film | 潮汐仪 · Turn the dial |
 | :--- | :--- |
@@ -50,7 +50,7 @@ python TidalLoop/serve.py --open
 下载并解压仓库后，在根目录运行上面的命令。只需 Python 3。也可以直接打开 [TidalLoop/index.html](TidalLoop/index.html)。<br>
 Download and extract the repository, then run the command above from its root with Python 3. You can also open [TidalLoop/index.html](TidalLoop/index.html) directly.
 
-源码版可以转动和拆开潮汐仪，查看十二章分镜和三个物件模型。点击「记忆之桥」直接进入第十章。仓库不含视频、音轨或字幕文件。要在本地渲染完整版，请参阅[制作说明](TidalLoop/BUILD.md)。<br>
-The source edition lets you explore the orrery, twelve chapter stills and three models. Select **记忆之桥** to see the bridge in chapter ten. No video, audio or subtitle files are included. See the [build guide](TidalLoop/BUILD.md) to render the film locally.
+源码版可以转动和拆开潮汐仪，查看十二章分镜和三个物件模型。点击「记忆之桥」直接进入第十章。Git 源码不含视频、音轨或字幕文件。影片单独部署到 GitHub Pages。重建和发布方法见[制作说明](TidalLoop/BUILD.md)。<br>
+The source edition lets you explore the orrery, twelve chapter stills and three models. Select **记忆之桥** to see the bridge in chapter ten. The film is deployed separately to GitHub Pages. The Git checkout excludes video, audio and subtitle files. See the [build guide](TidalLoop/BUILD.md) for rendering and deployment.
 
 [制作与署名 · Production & credits](TidalLoop/BUILD.md)　·　[角色原稿 · SVG artwork](TidalLoop/Whale-Rig.svg)　·　[字符版 · ASCII portrait](TidalLoop/Character.png)

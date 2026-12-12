@@ -1,0 +1,74 @@
+name: GitHub Pages · 潮汐回环
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "publish 上线影片 · remove-upload 只删上传包，保留在线播放 · withdraw 撤片并保留工程页"
+        type: choice
+        options:
+          - publish
+          - remove-upload
+          - withdraw
+        default: publish
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.mode != 'remove-upload'
+    runs-on: ubuntu-latest
+    permissions:
+      # Only users with push access can read a draft release.
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare the player
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: python3 scripts/pages.py "$MODE"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  cleanup:
+    needs: deploy
+    if: >-
+      ${{ always() && !cancelled() && github.ref == 'refs/heads/main' &&
+          (inputs.mode == 'remove-upload' ||
+           (inputs.mode == 'withdraw' && needs.deploy.result == 'success')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Delete the matching media draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages.py remove-upload
