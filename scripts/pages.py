@@ -160,6 +160,16 @@ def build(site, film, bundle, reflect_bundle):
                 reflect_bundle = Path(folder) / "reflect.zip"
                 fetch(reflect_bundle, REFLECT_TAG, REFLECT_DIGEST)
             add_reflection(reflect_bundle, site)
+        # A viewer can draw before the 3D flower arrives on a slow connection.
+        # printTo() already selects the embedded flower when WebGL isn't ready.
+        postcard = site / "bloom/web/coda.js"
+        code = postcard.read_text(encoding="utf-8")
+        wait = "    if(!Cabinet.ready){note('花瓣仍在载入，请稍候');return}\n"
+        if code.count(wait) != 1 or "lily.src=window.BloomFallback;" not in code:
+            raise RuntimeError("Unexpected postcard implementation in companion archive")
+        postcard.write_bytes(code.replace(
+            wait, "    // The embedded flower also works while its 3D model is still arriving.\n"
+        ).encode("utf-8"))
         cfg = site / "current.js"
         data = cfg.read_text(encoding="utf-8")
         if data.count("window.tidalProject=true;") != 1:
